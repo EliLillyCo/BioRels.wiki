@@ -10,6 +10,7 @@ comes to data related to biological sciences. The overall objective of Biorels i
 
 * [Getting started](https://github.com/EliLillyCo/BioRels/wiki/Configuration-of-BioRels-backend)
 * [Running BioRels, Monitoring](https://github.com/EliLillyCo/BioRels/wiki/Running-Biorels)
+* [BioRels Infrastructure in depth](https://github.com/EliLillyCo/BioRels/wiki/BioRels-Infrastructure-in-depth)
 * [Developing in BioRels](https://github.com/EliLillyCo/BioRels/wiki/Developing-BioRels)
 * [Troubleshoot](https://github.com/EliLillyCo/BioRels/wiki/backend_troubleshooot)
 
