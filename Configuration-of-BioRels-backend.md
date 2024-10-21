@@ -329,6 +329,8 @@ step. Therefore, if you want to:
 With this process and the generated directory, you can come back to see
 the options you have selected at any given time.
 
+You can also look at the BioRels wiki page on BioRels-Infrastructure-in-depth, section config_user--user-configuration-file to learn more.
+
 #### Genome selection
 
 The first step is the selection of genomes:
