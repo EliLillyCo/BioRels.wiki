@@ -244,12 +244,12 @@ documentation
 (sylabs.io)](https://docs.sylabs.io/guides/3.0/user-guide/installation.html).
 
 All the configurations, third party packages and tools are defined in
-biorels.sing.txt, located in \$TG_DIR/BACKEND/CONTAINER. To compile the
+biorels.sing.txt, located in $TG_DIR/BACKEND/CONTAINER. To compile the
 container, make sure to have the environment variables set by reviewing
 the section on [*<u>Environment variables – setenv.sh</u>*](#environment-variables--setenvsh) if you haven’t
 already. Once done, execute the following commands:
 ```
-cd \$TG_DIR/BACKEND/CONTAINER
+cd $TG_DIR/BACKEND/CONTAINER
 
 singularity build biorels_container.sif biorels.sing.txt
 ```
