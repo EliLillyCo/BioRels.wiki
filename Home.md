@@ -16,8 +16,7 @@ Our platform consists of two main components: a flexible backend infrastructure 
 
 
 ## Website 
-* [Getting started](https://github.com/EliLillyCo/BioRels/wiki/website_configuring)
-* [Running BioRels Website](https://github.com/EliLillyCo/BioRels/wiki/website_monitoring)
+* [Getting started](https://github.com/EliLillyCo/BioRels/wiki/Configuration-of-BioRels-website)
 * [Developing the website in BioRels](https://github.com/EliLillyCo/BioRels/wiki/website_developing)
 * [Troubleshoot](https://github.com/EliLillyCo/BioRels/wiki/website_troubleshoot)
 
@@ -25,4 +24,5 @@ Our platform consists of two main components: a flexible backend infrastructure 
 ## The science behind BioRels
 
 * [Database schema](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/Biorels_schema.pdf)
-
+* [Biorj](https://github.com/EliLillyCo/BioRels/wiki/Biorj-import-and-export)
+* [Molecular entity](https://github.com/EliLillyCo/BioRels/wiki/Molecular-entity)
