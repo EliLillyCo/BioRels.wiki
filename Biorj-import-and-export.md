@@ -1,6 +1,5 @@
-# Biorj File format
 
-## Biorj theory
+# Biorj theory
 
 Biorj is a data exchange file format for BioRels. Contrary to many other
 file formats, it does not follow a specific “format”, where fields are
