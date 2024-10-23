@@ -24,5 +24,5 @@ Our platform consists of two main components: a flexible backend infrastructure 
 
 ## The science behind BioRels
 
-* [Database schema](https://github.com/EliLillyCo/BioRels/wiki/database_schema)
+* [Database schema](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/Biorels_schema.pdf)
 
