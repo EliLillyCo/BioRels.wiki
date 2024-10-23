@@ -1,7 +1,7 @@
 
 Thank you for your interest in contributing to and developing Biorels! We’re thrilled to have you on board. In this section, we’ll start by reviewing some essential prerequisites before moving on to high-level concepts related to job definitions. After that, we’ll dive deeper into the process of writing code. Let’s get started!
 
-### Reviewing the fundamentals
+# Reviewing the fundamentals
 
 If you haven’t already, we strongly recommend that you review the
 following sections of this documentation:
@@ -16,7 +16,7 @@ following sections of this documentation:
 
 - CONFIG_USER – User configuration file
 
-### Understanding dependencies
+# Understanding dependencies
 
 We define a data source as any information generated and regularly provided by an external organization, whether private or public. Examples of data sources include UniProt and DrugBank. Typically, a data source relies on another source known as a parent data source. These dependencies can vary in importance, ranging from critical to non-critical.
 
@@ -42,28 +42,29 @@ Before registering your new data source, you will need to ensure that
 all critical parents are already in Biorels. If not, then you will need
 to register them and create the corresponding scripts.
 
-### Adding a program/library to the container
+# Modification of the container
+
 
 Please open biorels.sing.txt in \$TG_DIR/BACKEND/CONTAINER directory.
 Biorels.sing.txt contains all the instructions to build the singularity
 container, defined in different sections. To add the tools or packages
 that you need, please follow the different sections below.
 
-#### Adding a Linux package
+## Adding a Linux package
 
 If you wish to add a Linux package or program that is available via yum,
 please go to the end of **PART 1- Linux packages**. A commented line is
 available for you to add your own packages. Just remove the \# and add
 your packages.
 
-#### Adding a Python library
+## Adding a Python library
 
 Python is compiled during the container’s build to offer one of the
 latest python versions. Python includes a package manager, called pip to
 install any additional package. Please refer to **PART 2 – Python
 Packages** and add your packages.
 
-#### Adding a PHP library
+## Adding a PHP library
 
 If the package of interest is a native PHP library, please scroll down
 to **PART 3 – PHP Packages** and add the PHP library. Alternatively, if
@@ -73,7 +74,7 @@ equivalent of pip for Python. To search for the different packages in
 PHP, you can go to Packagist: <https://packagist.org>. Once you have the
 package name, please add it at the end of **PART 3.**
 
-#### Compiling
+## Compiling
 
 The container’s build includes gcc and g++ compilers. These compilers
 are used to compile and build bowtie, bowtie2, blast, EMBOSS, samtools
@@ -83,40 +84,33 @@ to download the source code. Please refer to **PART 4 – Compilation** to
 add the download line using wget. Once done, add the compiling steps. A
 few guidelines are to be followed:
 
-- Create a directory in \$TG_DIR/BACKEND/APPS/\[APP_NAME\]
-
-- Source code should be unzip in a directory under
-  \$TG_DIR/BACKEND/APPS/\[APP_NAME\]
-
-- Remove the archive after unzip to save space in the container
-
-- Configure and compile within the APPS/\[APP_NAME directory\]
-
-- Clean the objects file after compiling
+* Create a directory in \$TG_DIR/BACKEND/APPS/\[APP_NAME\]
+* Source code should be unzip in a directory under \$TG_DIR/BACKEND/APPS/\[APP_NAME\]
+* Remove the archive after unzip to save space in the container
+* Configure and compile within the APPS/\[APP_NAME directory\]
+* Clean the objects file after compiling
 
 For all compiled application, it is strongly recommended to create a
 TOOL line in CONFIG_GLOBAL providing the path of the tool in the
 container. This allows to avoid hard-coded path in the scripts. Please
 refer to *<u>Tools (TOOL section)</u>* for format.
 
-### Registering a new data source
+# Registering a new data source
 
 To process a new data source, you’ll need to create one or more jobs (or scripts), each of which may have dependencies on other jobs within that data source. All work will be conducted in the $TG_DIR/BACKEND/SCRIPT directory. We understand that navigating numerous files and configuration changes in BioRels can be overwhelming. To simplify this process, we’ve developed an experimental script that generates these configurations for you based on predefined templates. While you can jump straight to the "Experimental Script Generator" section, we recommend reviewing the sections below first to familiarize yourself with the high-level concepts.
 
 
-#### Data source directory
+## Data source directory
 
 The first step is to create a new directory called by the name of the
 data source. Example: UNIPROT, CHEMBL, CHEBI … . For our next steps, we
 will call it **DATASOURCE**. A few guidelines are proposed:
 
-- All uppercase
+* All uppercase
+* With the same name as the data source. For Uniprot =\> UNIPROT
+* Spaces replaced by \_
 
-- With the same name as the data source. For Uniprot =\> UNIPROT
-
-- Spaces replaced by \_
-
-#### Job nomenclature
+## Job nomenclature
 
 The second step is creating the different jobs in that DATASOURCE
 directory. We recommend the following architecture below. Please note
@@ -124,27 +118,22 @@ that we don’t provide here the extension since we can currently develop
 in both PHP and python. Therefore, please choose the language of your
 choice and add the corresponding file extension
 
-- A <u>ck</u>\_DATASOURCE\_<u>rel</u> script: to be run daily and <u>c</u>hec<u>k</u> for the <u>DATASOURCE</u> to <u>rel</u>ease a new version.
+* A <u>ck</u>\_DATASOURCE\_<u>rel</u> script: to be run daily and <u>c</u>hec<u>k</u> for the <u>DATASOURCE</u> to <u>rel</u>ease a new version.
 
-- A dl_DATASOURCE script: to be run after ck_DATASOURCE_rel to download
-  the files
-
-- A db_DATASOURCE script: to be run after dl_DATASOURCE to process the
-  files
-
-- A prd_DATASOURCE script: to be run after db_DATASOURCE to cleanup and
-  move to production
+* A dl_DATASOURCE script: to be run after ck_DATASOURCE_rel to download the files
+* A db_DATASOURCE script: to be run after dl_DATASOURCE to process the files
+* A prd_DATASOURCE script: to be run after db_DATASOURCE to cleanup and move to production
 
 When the data source is very small, such as just one file being
 processed and pushed into one or a few tables, we’d recommend doing an
 all in one – that we dubbed <u>wh</u>ole:
 
-- A <u>wh</u>\_DATASOURCE script: the perform the <u>wh</u>ole job
+* A <u>wh</u>\_DATASOURCE script: the perform the <u>wh</u>ole job
   of checking for release, download, processed and push to production
 
 A few additional scripts should be added depending on the situation:
 
-- If you are processing small molecules, an additional db_DATASOURCE_cpd
+* If you are processing small molecules, an additional db_DATASOURCE_cpd
   would be required prior to db_DATASOURCE.
 
 ![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/Process2.png)
@@ -178,7 +167,7 @@ Depending on the data type and complexity, several approaches may be taken. If t
 
 For larger or more complex data sets, you can break the process into parallel jobs. In such cases, an optional preparation script (pp_) can evaluate the number of records to process or perform cleanup tasks before processing begins. Following this, a job management script (pmj_) will generate the necessary shell scripts for the parallel jobs, while the execution scripts (rmj_) will carry out the processing.
 
-#### Adding to CONFIG_GLOBAL
+## Adding to CONFIG_GLOBAL
 
 CONFIG_GLOBAL stores the global variables, the path to different tools
 as well as their parameters, but also web path to FTP servers. Thus, if
@@ -188,22 +177,18 @@ LINK FTP_ENSEMBL <http://ftp.ensembl.org/pub/>
 
 **Guidelines**:
 
-- A link is composed of 3 columns separated by one or multiple tabs
+* A link is composed of 3 columns separated by one or multiple tabs
+* The number of tabs between columns doesn’t matter – as long as there are 3 values.
+* The naming convention is FTP\_**DATASOURCE**
+* https paths are recommended
 
-- The number of tabs between columns doesn’t matter – as long as there
-  are 3 values.
-
-- The naming convention is FTP\_**DATASOURCE**
-
-- https paths are recommended
-
-#### Adding to CONFIG_JOB
+## Adding to CONFIG_JOB
 
 CONFIG_JOB is the core of the automation. It defines when a job is
 triggered depending on many different factors. In this section we will
 review how to properly configure a job.
 
-##### Data source block:
+### Data source block:
 
 All scripts for a given data source must be with the same line blocks –
 called a data source block. Each data source block is separated from
@@ -212,10 +197,8 @@ of a data source block is important. If you choose to incorporate a new
 data source in Biorels, you shouldn’t necessarily put the data source
 block at the end of the CONFIG_JOB.
 
-Here is a simple guideline:
-
-- Put your data source block after the last critical parent data source
-  block.
+> [!TIP]
+> Put your data source block after the last critical parent data source block.
 
 ![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/CONFIG_JOB.png)
 
@@ -223,7 +206,7 @@ In the example above, we have 2 data source blocks: 1 for taxonomy, made
 of 1 script, and one for gene, composed of 6 scripts. GENE will come
 after TAXONOMY because any given gene is related to a specific organism.
 
-##### Reviewing job configuration: 
+### Reviewing job configuration: 
 
 Once you have defined where in the file you want to incorporate the data
 source block, you can create the job lines. Each line will define a job,
@@ -249,11 +232,9 @@ required jobs and the required_updated jobs have been run successfully.
 **Column 6:** List of job identifiers that are required to be
 successfully run at least once.
 
-*Important note for Columns 4 to 6:* the behavior can be different
-between critical and non critical dependencies. If a user chooses not to
-enable a critical dependency, then its requirement as a dependency to
-your job will be ignored. Therefore you must enable in your script logic
-a failsafe if a critical data isn’t there to stop and fail the job.
+> [!IMPORTANT]
+> For Columns 4 to 6:* the behavior can be different between critical and non critical dependencies. If a user chooses not to
+enable a critical dependency, then its requirement as a dependency to your job will be ignored. Therefore you must enable in your script logic a failsafe if a critical data isn’t there to stop and fail the job.
 
 **Column 7:** Directory name. Must be the same as the DATASOURCE
 directory name.
@@ -284,7 +265,7 @@ For jobs with parent:
 
 **Column 12:** Concurrent jobs.
 
-##### Concurrent jobs
+### Concurrent jobs
 
 Jobs that alter the database in some ways, whether via an insertion, a
 delete or an update, are susceptible to conflict with other running
@@ -309,10 +290,8 @@ concurrent job is as follow:
 - All jobs that would modify the same database tables. (Situation 2).
   Example:
 
-**Important corollary:**
-
-Any job that you will have in CONFIG_JOB must be defined as a concurrent
-job of any parent job.
+> [!IMPORTANT]
+> Any job that you will have in CONFIG_JOB must be defined as a concurrent job of any parent job.
 
 ![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/CONFIG_JOB.png)
 
@@ -321,7 +300,7 @@ information, is a concurrent job of wh_taxonomy. Indeed, we do not want
 to add new genes to a taxon that is being deleted by wh_taxonomy for
 example.
 
-##### For ck_DATASOURCE_rel job type
+#### For ck_DATASOURCE_rel job type
 
 - **Column 4, 5 and 6:** must be -1, i.e no dependencies
 
@@ -342,7 +321,7 @@ dependencies. It is a script that does a processing job that should be
 triggered every day, here at 10 past midnight. Since it’s just checking,
 there is no risk for a collision with another job.
 
-##### For dl_DATASOURCE job type:
+#### For dl_DATASOURCE job type:
 
 - **Column 4:** Must have the ck_DATASOURCE_rel as dependency
 
@@ -367,25 +346,20 @@ job (column 4). Column 10 specifies to not run this job daily but to
 wait that **P**arent dependencies are successful. Since it’s just
 downloaded, there is no risk for a collision with another job.
 
-##### For db_DATASOURCE job type:
+#### For db_DATASOURCE job type:
 
 A db\_ job aim at processing the newly downloaded files and push the
 data in the database. This imply that all dependent data must be already
 in the database prior to processing this data source. For each dependent
 data source, if it is:
 
-- Updated frequently, then the identifier of the prd\_ script or the
-  db_script must be provided in **Column 4**
+* Updated frequently, then the identifier of the prd\_ script or the db_script must be provided in **Column 4**
+* Updated rarely, or at a lesser frequency than your data source:
 
-- Updated rarely, or at a lesser frequency than your data source:
-
-  - Identifier of ck_DATASOURCE_rel script must be provided in **Column
-    4**
-
+  - Identifier of ck_DATASOURCE_rel script must be provided in **Column 4**
   - Identifier of prd_DATASOURCE must be provided in **Column 6**
 
-- **Column 4:** Must have the dl_DATASOURCE and any other critical or
-  non dependency
+- **Column 4:** Must have the dl_DATASOURCE and any other critical or  non dependency
 
 - **Column 5:** should be -1, i.e no dependencies
 
@@ -407,10 +381,10 @@ A db_DATASOURCE must only be triggered when dl_DATASOURCE and all
 critical dependencies have been successful (Column 8 to **C**omplete and
 Column 10 to **P**arent).
 
-**Important: Don’t forget to define this job as concurrent to its
-critical and non-critical dependencies**
+> [!IMPORTANT]
+> Don’t forget to define this job as concurrent to its critical and non-critical dependencies
 
-##### For prd_DATASOURCE job type:
+#### For prd_DATASOURCE job type:
 
 Production scripts are mainly existing to cleanup the processing files,
 delete the former version and create an alias of the current version to
@@ -435,7 +409,7 @@ PRD_DIR. It requires any db\_ jobs to be successful prior to being run.
 - **Column 12:** Only if a specific job uses an actual file in the
   DATASOURCE directory.
 
-##### For wh_DATASOURCE job type:
+#### For wh_DATASOURCE job type:
 
 Wh\_ jobs are used when the data source is small and everything can be
 handled in one script, i.e. the check, download, process, push to
@@ -473,7 +447,7 @@ database and move to prod. For each dependent data source, if it is:
 **Important: Don’t forget to define this job as concurrent to its
 critical and non-critical dependencies**
 
-##### For batch jobs
+#### For batch jobs
 
 Batch jobs are a special case to be used for long computing exercise
 where it is necessary to parallelize. A batch process is divided into 4
@@ -489,7 +463,7 @@ scripts:
 - db_DATASOURCE would then process the results of those batch jobs and
   push them to database
 
-###### pmj\_ jobs: 
+##### pmj\_ jobs: 
 
 pmj\_ jobs are used to create the shell scripts that will be run in
 parallel.
@@ -516,7 +490,7 @@ inserting those data in the database must be listed as dependency.
 - **Column 12:** Only if a specific job uses an actual file in the
   DATASOURCE directory.
 
-###### Rmj\_ jobs:
+##### rmj\_ jobs:
 
 rmj\_ jobs are used to run all the shell scripts that will be run in
 parallel.
@@ -544,12 +518,12 @@ having multiple rmj\_ jobs running in parallel of themselves.
 
 - **Column 12:** List all other rmj\_ jobs
 
-###### Process\_ jobs: 
+##### Process\_ jobs: 
 
 The process\_ jobs are the scripts called by rmj\_ job to execute code
 in parallel.
 
-#### Adding to CONFIG_USER
+### Adding to CONFIG_USER
 
 Once the job is configured in CONFIG_JOB, we need to add it to the
 CONFIG_USER file. As a reminder, the CONFIG_USER file is aimed to be a
@@ -580,7 +554,7 @@ JOB ADCE T
 
 JOB FFAT F
 
-#### Adding Shell script
+### Adding Shell script
 
 From there, we need to create a few shell wrappers. The first one is
 located in \$TG_DIR/BACKEND/SCRIPT/SHELL/ and should be name by the
@@ -589,7 +563,7 @@ wh_taxonomy, where the shell script will be named wh_taxonomy.sh.
 
 | Job name    | Script name     | Shell script   |
 |-------------|-----------------|----------------|
-| Wh_taxonomy | Wh_taxonomy.php | Wh_taxonomy.sh |
+| wh_taxonomy | wh_taxonomy.php | wh_taxonomy.sh |
 
 The shell script should be made of usually two to three lines, such as
 in the example below with wh_taxonomy.sh:
@@ -607,13 +581,13 @@ script. It enables to source environment variables.
 
 Line 3 is calling the job’s script.
 
-**Note:** Please note that in this shell script, \$TG_DIR should already
-be defined.
+> [!NOTE]
+> Please note that in this shell script, \$TG_DIR should already be defined.
 
-**Important Note: this shell wrapper allows you to call a script using
-any language, not just PHP.**
+> [!IMPORTANT]
+> This shell wrapper allows you to call a script using any language, not just PHP.**
 
-#### Generate container shell scripts
+### Generate container shell scripts
 
 The last script to generate is the container shell script. All container
 shell scripts (CS) are located in \$TG_DIR/BACKEND/CONTAINER_SHELL. The
@@ -623,11 +597,11 @@ interpreter command, sourcing the environment variables and the script
 execution. Please not however that we call biorels_exe to run the script
 within the container. This allows job submission more easily.
 
+```
 \#!/bin/sh
-
 source \$TG_DIR/BACKEND/SCRIPT/SHELL/setenv.sh
-
 biorels_exe php \$TG_DIR/BACKEND/SCRIPT/TAXONOMY/wh_taxonomy.php
+```
 
 #### Experimental script generator
 
@@ -635,69 +609,64 @@ To help in navigating the process of creating those scripts for a new
 data source, we have created a process that is in
 \$TG_DIR/BACKEND/DEVELOP. To execute the process, simply call the
 following command:
-
+```
 cd \$TG_DIR/BACKEND/DEVELOP
-
-Biorels_php ./new_script_startup.php
+biorels_php ./new_script_startup.php
+```
 
 The script will walk you through a series of question to help assess the
 requirements for your data source. The first series of question will aim
 at assessing the type of scripts you will need (Figure 2).
 
-Is your process small enough to be covered by 1 script? (Y/N)
+**Is your process small enough to be covered by 1 script? (Y/N)**
 
-Answering Y will limit number of scripts to 2: a ck\_\*\_rel script and
+* Answering Y will limit number of scripts to 2: a ck\_\*\_rel script and
 a wh\_ script
-
-Answering N will automatically add dl\_\* and prd\_\* scripts as well as
+* Answering N will automatically add dl\_\* and prd\_\* scripts as well as
 trigger 3 additional questions:
 
-Does your process includes processing compounds (Y/N):
+**Does your process includes processing compounds (Y/N):**
 
-Answering Y will add a db\_\*\_cpd script.
+* Answering Y will add a db\_\*\_cpd script.
 
-Does your process requires to run parallel jobs? (Y/N):
+**Does your process requires to run parallel jobs? (Y/N):**
 
-Answering Y will add pmj\_\*, process\_\*, rmj\_\* scripts
+* Answering Y will add pmj\_\*, process\_\*, rmj\_\* scripts
 
-Do you need a preparation/cleanup script prior to the processing script?
+**Do you need a preparation/cleanup script prior to the processing script?**
 (Y/N):
 
-Answering Y will add a pp\_\* script
+* Answering Y will add a pp\_\* script
 
 Next, generic questions about the data source requirements and
 programming language will be asked:
 
-Do you prefer to code in PHP (N for Python)? (Y/N):
+**Do you prefer to code in PHP (N for Python)? (Y/N):**
 
-Answering Y will generate PHP scripts
+* Answering Y will generate PHP scripts
+* Answering N will generate Python scripts
 
-Answering N will generate Python scripts
+**Is this a private data source? (Y/N):**
 
-Is this a private data source? (Y/N):
+* Answering Y will move the code to PRIVATE_SCRIPT
+* Answering N will move the code to SCRIPT
 
-Answering Y will move the code to PRIVATE_SCRIPT
-
-Answering N will move the code to SCRIPT
-
-Does it require a login/password? (Y/N):
+**Does it require a login/password? (Y/N):**
 
 Answering Y will add to CONFIG_USER an additional line in the GLOBAL
 section for the user to provide a login/password
 
-What would be a good root FTP/HTTPS Path for the location of the files:
+**What would be a good root FTP/HTTPS Path for the location of the files:**
 
 Please provide the root FTP or HTTPS path for the location of the data
 files, starting with https:// or ftp://
 
-What is the name of the data source (no space):
+**What is the name of the data source (no space):**
 
 Please provide the name of the data source. A few guidelines:
 
-- Only alphabetic characters allowed – mixed of Upper/lowercase is
-  acceptable
-
-- Anything else **WILL** result in undefined behavior.
+* Only alphabetic characters allowed – mixed of Upper/lowercase is acceptable
+* Anything else **WILL** result in undefined behavior.
 
 Which data sources are critical dependencies of your data source?
 
@@ -716,6 +685,6 @@ will need to change or add. All set! Just try it out now. Please bear in
 mind that this is experimental, so if it doesn’t work, just reach out to
 us!
 
-#### Execute your script
+### Execute your script
 
 Everything is set! You can now execute your script.
