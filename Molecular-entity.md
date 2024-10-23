@@ -34,7 +34,7 @@ To insert small molecules in the database, 2 input files will be
 required. A SMILES file for the main molecules and a SMILES file for the
 counterions. The SMILES file must follow the format below:
 ```
-FULL_SMILES\[space\]ID\|InChI\|InChI-Key\|Counterions\|Main_Molecule
+FULL_SMILES[space]ID|InChI|InChI-Key|Counterions|Main_Molecule
 ```
 - FULL_SMILES must be the SMILES string of the complete molecule,
   including counterions.
@@ -56,12 +56,12 @@ FULL_SMILES\[space\]ID\|InChI\|InChI-Key\|Counterions\|Main_Molecule
 
 The counterion file will be defined as follow:
 ```
-Counterion_smiles\[space\]counterion_smiles
+Counterion_smiles[space]counterion_smiles
 ```
 The next steps will involve a series of standardization. First, we
 standardize the FULL_SMILES using LillyMol. (s) imply standardization.
 ```
-FULL_SMILES(s)\[space\]ID\|InChI\|InChI-Key\|Counterions\|Main_Molecule
+FULL_SMILES(s)[space]ID|InChI|InChI-Key|Counterions|Main_Molecule
 ```
 LillyMol will then generate two files: a file where all molecules have
 been successfully standardized, and a file for molecules with a
@@ -69,16 +69,16 @@ standardization issue. The next step is to switch FULL_SMILES and
 Molecule and add a column (T/F) for standardization success
 (FULL_MOL_STD).
 ```
-Main_Molecule\[space\]ID\|InChI\|InChI-Key\|Counterions\|FULL_SMILES(s)\|FULL_MOL_STD(T/F)
+Main_Molecule[space]ID|InChI|InChI-Key|Counterions|FULL_SMILES(s)|FULL_MOL_STD(T/F)
 ```
 Next, RDKit is going to generate the InChi and Inchi-Key for the
 standardized FULL_SMILES.
 ```
-Main_Molecule\[space\]ID\|InChI(s)\|InChI-Key(s)\|Counterions\|FULL_SMILES(s)\|FULL_MOL_STD(T/F)
+Main_Molecule[space]ID|InChI(s)|InChI-Key(s)|Counterions|FULL_SMILES(s)|FULL_MOL_STD(T/F)
 ```
 At last, the molecule will be standardized using LillyMol.
 ```
-Main_Molecule(s)\[space\]ID\|InChI(s)\|InChI-Key(s)\|Counterions\|FULL_SMILES(s)\|FULL_MOL_STD(T/F)
+Main_Molecule(s)[space]ID|InChI(s)|InChI-Key(s)|Counterions|FULL_SMILES(s)|FULL_MOL_STD(T/F)
 ```
 At this step, all but the counterions have been standardized.
 
@@ -117,7 +117,7 @@ uniquely defined by the following:
 A md5 hash is generated as a combination of all 4 values, separated by
 underscore:
 ```
-Hash=md5(INCHI.'\_'.INCHI_KEY.'\_'.Main_molecule(s).'\_'.COUNTERION(s));
+Hash=md5(INCHI.'_'.INCHI_KEY.'_'.Main_molecule(s).'_'.COUNTERION(s));
 ```
 > [!IMPORTANT] 
 > The InChi and InChi-Key must be generated on the SMILES
@@ -172,13 +172,13 @@ molecular_component_structure_hash, the guidelines are a follow:
   column, i.e. the list of lphabetically ordered hashes, separated by
   \|.
 ```
-Md5(firstHash\|secondHash\|...)
+Md5(firstHash|secondHash|...)
 ```
 The molecular_component_hash differs from
 molecular_component_structure_hash because it adds the molar_fraction to
 the hashes. Thus the molecular_component_hash is defined as:
 ```
-Md5(firstHash:firstMolarFraction\|\[secondHash:secondMolarFraction…\])
+Md5(firstHash:firstMolarFraction|[secondHash:secondMolarFraction…])
 ```
 Once all descriptors have been defined for a molecular component, you
 can proceed with inserting the record in molecular_component table.
@@ -205,7 +205,7 @@ component. A Molecular entity will be defined by 2 hashes: a structure
 hash and a composite of structure and molar fraction – as well as the
 list of molecular component hashes and the full structure – in SMILES or
 HELM. The molecular components column will be the list of alphabetically
-ordered molecular_component_hash, separated by \|.
+ordered molecular_component_hash, separated by |.
 
 For the molecular_structure_hash, the guidelines are a follow:
 
@@ -214,16 +214,16 @@ For the molecular_structure_hash, the guidelines are a follow:
 
 - For multiple components, it will be the md5 hash of the list of
   alphabetically ordered molecular_structure_hash of the components,
-  separated by \|.
+  separated by |.
 ```
-Md5(firstHash\|secondHash\|...)
+Md5(firstHash|secondHash|...)
 ```
 The molecular_entity_hash differs from molecular_structure_hash because
 it adds the molar fraction to the hashes. Thus the molecular_entity_hash
 is the md5 hash of the list of alphabetically ordered pairs of
 molecular_component_hash:molar fraction:
 ```
-Md5(firstComponentHash:firstMolarFraction\|\[secondComponentHash:secondMolarFraction…\])
+Md5(firstComponentHash:firstMolarFraction|[secondComponentHash:secondMolarFraction…])
 ```
 Once all descriptors have been defined for a molecular entity, you can
 proceed with inserting the record in molecular_entity table. Then, each
@@ -264,11 +264,11 @@ A script is provided in PRIVATE_SCRIPT/INTERNAL/load_internal_mol.php to
 load internal molecules. Please modify the file path in the copy section
 to make it work. The required format is a SMILES file as such:
 ```
-SMILES IDENTIFIER\[\|INVENTORY\]
+SMILES IDENTIFIER[|INVENTORY]
 ```
 Where INVENTORY is optional. If you choose to provide it, please ensure
 it is provided in mg (milligrams) and separated from the identifier with
-a \| (pipe). This script will standardize your small molecules and load
+a | (pipe). This script will standardize your small molecules and load
 them in sm_molecule (molecular structure), sm_counterion (counterion),
 sm_entry (pair molecule/counterion), and mapped to molecular_entity. It
 will then proceed in loading internal_molecule table with the inventory.
