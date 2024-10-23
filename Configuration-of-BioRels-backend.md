@@ -223,7 +223,9 @@ biorels_exe php test.php
 Once set, you will need to source the setenv.sh script. To do so, please
 run the following command from the root directory of the repository:
 
-``` source BACKEND/SCRIPT/SHELL/setenv.sh```
+```
+source BACKEND/SCRIPT/SHELL/setenv.sh
+```
 
 No output should be returned.
 
