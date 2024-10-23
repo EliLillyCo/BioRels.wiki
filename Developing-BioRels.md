@@ -147,7 +147,9 @@ A few additional scripts should be added depending on the situation:
 - If you are processing small molecules, an additional db_DATASOURCE_cpd
   would be required prior to db_DATASOURCE.
 
-<img src="media/image7.png" style="width:6.64028in;height:0.59028in" />
+![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/Process2.png)
+
+
 
 - If the data source you are processing is very large and require
   parallel jobs, the following scripts should be added:
@@ -164,17 +166,11 @@ A few additional scripts should be added depending on the situation:
   - db_DATASOURCE would then process the results of those batch jobs and
     push them to database
 
-<img src="media/image8.png" style="width:6.64028in;height:0.74514in" />
+![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/Process1.png)
 
 Please look at the picture below to understand the different processing
 paths:
-
-<figure>
-<img src="media/image9.png" style="width:6.64028in;height:2.9375in"
-alt="A diagram of a process Description automatically generated with medium confidence" />
-<figcaption><p>Figure 2 – Description of the different Workflows for
-data preparation</p></figcaption>
-</figure>
+![Workflow types](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/workflow_types.png)
 
 Each data source typically begins with a check script (ck_). For smaller data sources, a whole script (wh_) can manage all steps leading up to production. For more complex data sources, a download script allows you to obtain the necessary files without any dependencies that could hinder the download process.
 
@@ -221,7 +217,7 @@ Here is a simple guideline:
 - Put your data source block after the last critical parent data source
   block.
 
-<img src="media/image3.png" style="width:6.64028in;height:0.71389in" />
+![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/CONFIG_JOB.png)
 
 In the example above, we have 2 data source blocks: 1 for taxonomy, made
 of 1 script, and one for gene, composed of 6 scripts. GENE will come
@@ -318,7 +314,7 @@ concurrent job is as follow:
 Any job that you will have in CONFIG_JOB must be defined as a concurrent
 job of any parent job.
 
-<img src="media/image3.png" style="width:6.64028in;height:0.71389in" />
+![Example of a process](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/CONFIG_JOB.png)
 
 If you review the image above, db_gene (job id 12), which needs taxon
 information, is a concurrent job of wh_taxonomy. Indeed, we do not want
