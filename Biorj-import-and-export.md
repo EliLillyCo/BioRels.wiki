@@ -9,7 +9,7 @@ database, more precisely of the scientific concept and its dependencies
 you wish to export. So, let’s dive into the theory a bit by defining
 some context.
 
-<img src="media/image11.svg" style="width:6.64028in;height:4.33958in" />
+![Biorj assay export example](https://github.com/EliLillyCo/BioRels/blob/BioRelsKB/DOCS/supporting_images/biorj.svg)
 
 Let’s take the example of exporting experimental data from an assay. As shown in the image above, experimental data operates at an L9 dependency level, meaning there are eight layers of critical dependencies that must be resolved before we can successfully export it. If you need a refresher on dependencies, please refer to the "Understanding Dependencies" section.
 
