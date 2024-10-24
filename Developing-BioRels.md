@@ -609,7 +609,7 @@ data source, we have created a process that is in
 \$TG_DIR/BACKEND/DEVELOP. To execute the process, simply call the
 following command:
 ```
-cd \$TG_DIR/BACKEND/DEVELOP
+cd $TG_DIR/BACKEND/DEVELOP
 biorels_php ./new_script_startup.php
 ```
 
