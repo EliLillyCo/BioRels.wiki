@@ -534,26 +534,25 @@ will need to add your script(s). The format for each job is made of 3
 columns, separated by tabs. The number of tabs between 2 columns doesn’t
 matter, as long as 3 non-empty textual values are provided. The format
 is as follow:
-
+```
 JOB SCRIPT_NAME STATUS
-
+```
 Where SCRIPT_NAME is the name of the script/job as defined in column 3
 of CONFIG_GLOBAL. The STATUS must be either T (job enabled) or F (job
 disabled).
 
 If you are developing scripts for a new data source, please create a
 section starting with \# and followed by the name of the data source:
-
+```
 **\# PMC**
 
 JOB ABCD T
-
 JOB ADCE T
 
 **\# CLINVAR**
 
 JOB FFAT F
-
+```
 ### Adding Shell script
 
 From there, we need to create a few shell wrappers. The first one is
