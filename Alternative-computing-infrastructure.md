@@ -31,7 +31,8 @@ It implements a few functions:
 ## submit_biorels_job: 
 When a job meet all the requirements, submit_biorels_job will be triggered to actually submit the job to the queue. For that it will look at the type of cluster and the type of job. If it is a batch script (job array), it will call submit_batch function. Otherwise it will submit the job to the queue.
 In this specific function, you will need to modify the section about the memory:
-`if ($JOB_INFO['MEM']!=-1)
+`
+if ($JOB_INFO['MEM']!=-1)
 	{
 		if ($GLB_VAR['MONITOR_TYPE']=='SGE_CLUSTER')
 		{
@@ -42,12 +43,14 @@ In this specific function, you will need to modify the section about the memory:
 		// {
 		// 	$ADD_DESC.=' ';
 		// }
-	}`
+	}
+`
 
 This is a pretty rare situation in which your script would require a lot more memory than usual. If it is the case, you can add specific cluster submission parameters there.
 
 Next, you will need to modify this section of the code:
-`// else if ($GLB_VAR['MONITOR_TYPE']=='YOUR_CLUSTERING_TOOL')
+`
+// else if ($GLB_VAR['MONITOR_TYPE']=='YOUR_CLUSTERING_TOOL')
 	// {
 	// 	/// YOUR CODE HERE
 	// 	/// The goal here is to submit the job to your clustering tool
@@ -68,7 +71,8 @@ Next, you will need to modify this section of the code:
 	// 	$GLB_RUN_JOBS[$job_array_pid]=$JOB_ID;
 	// }
 
-	// }`
+	// }
+`
 
 That will define the submission of single jobs to your cluster engine. Uncomment those lines and add your code to submit the job and return the corresponding job id. To be consistent, the name of the job during submission must use the JOB_PREFIX value defined by the user in CONFIG_USER, followed by underscore and the JOB_ID.
 As you can see, if it a batch script, it will call the submit_batch function, which we will see next.
