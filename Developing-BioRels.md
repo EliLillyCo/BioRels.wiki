@@ -167,6 +167,12 @@ Depending on the data type and complexity, several approaches may be taken. If t
 
 For larger or more complex data sets, you can break the process into parallel jobs. In such cases, an optional preparation script (pp_) can evaluate the number of records to process or perform cleanup tasks before processing begins. Following this, a job management script (pmj_) will generate the necessary shell scripts for the parallel jobs, while the execution scripts (rmj_) will carry out the processing.
 
+
+> [!IMPORTANT]
+> rmj_ job
+> rmj_ are the only jobs that DO NOT require a script file. Indeed, pmj_ script will be in charge of creating the master job and the individual batch scripts. When the job monitoring script submits a rmj_ job, it will submit that master job instead.
+
+
 ## Adding to CONFIG_GLOBAL
 
 CONFIG_GLOBAL stores the global variables, the path to different tools
