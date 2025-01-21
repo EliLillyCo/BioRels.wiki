@@ -16,9 +16,9 @@
 
   - SGE Cluster
 
-  - Single CPU - with limited features
+  - OR Single CPU - with limited features
 
-  - Nextflow coming soon
+  - OR [any other cluster application](https://github.com/EliLillyCo/BioRels/wiki/Alternative-computing-infrastructure)
 
 - Singularity container application - [Installation — Singularity
   container 3.0 documentation
