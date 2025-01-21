@@ -26,7 +26,7 @@
 
 - Disk space:
 
-  - depending on the scope – 1Tb if preferred, up to 30Tb of disk space
+  - depending on the scope – it can be from 500Gb to 35 Tb. For instance, clinical trials/drugs/ontologies/taxon/pubmed can be stored with less than 500Gb. Adding proteome or genomes can greatly increase that amount necessary.
 
   - More disk space might be necessary if wanting to keep the previous
     dataset versions
@@ -656,3 +656,7 @@ cp ./\[DATE\]/NEW_CONFIG_USER \$TG_DIR/BACKEND/SCRIPT/CONFIG/CONFIG_USER
 This command will copy your newly generated configuration file to
 Biorels configuration directory. 
 
+
+#### Setting up an alternative grid engine:
+
+Please follow this page if you wish to configure [any other cluster application](https://github.com/EliLillyCo/BioRels/wiki/Alternative-computing-infrastructure)
