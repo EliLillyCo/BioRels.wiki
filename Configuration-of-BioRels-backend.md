@@ -12,13 +12,15 @@
 
   - Can be located on AWS or other cloud environments.
 
+  - Please have at hand the host, port, user, password and database values handy. To create a new database, check [here](https://www.postgresql.org/docs/current/sql-createdatabase.html)
+
 - Computing power:
 
   - SGE Cluster
 
   - OR Single CPU - with limited features
 
-  - OR [any other cluster application](https://github.com/EliLillyCo/BioRels/wiki/Alternative-computing-infrastructure)
+  - OR Any other cluster application ([With a little work](https://github.com/EliLillyCo/BioRels/wiki/Alternative-computing-infrastructure))
 
 - Singularity container application - [Installation — Singularity
   container 3.0 documentation
@@ -54,8 +56,10 @@ downloaded the source code, let’s configure everything.
 
 #### Environment variables – setenv.sh
 
-The setenv.sh file contains all the shell variables required to properly
+The setenv.sh file contains all the global variables required to properly
 execute the different scripts. It is located in [BACKEND/SCRIPT/SHELL/setenv.sh](/blob/BioRelsKB/BACKEND/SCRIPT/SHELL/setenv.sh).
+This specific script will be called during the execution of every script to load all those global variables.
+
 
 The table below provides a list of the different variables that should
 be modified to fit your infrastructure. In addition, any proxy variables
@@ -186,6 +190,8 @@ API (DRMAA)</td>
 repository. All scripts, files and documents are using TG_DIR.
 
 
+If you want to use another cluster application, please follow this guidelines to set them up: [link](https://github.com/EliLillyCo/BioRels/wiki/Alternative-computing-infrastructure)
+
  If you wish to add more variables, please ensure that are
 also set in the environment file for the singularity contained, located
 in [BACKEND/CONTAINER/env-file.txt](../blob/BioRelsKB/BACKEND/CONTAINER/env-file.txt). This file serves as a mapping file
@@ -234,6 +240,9 @@ No output should be returned.
 > * ``` ls $TG_DIR ```  should list you the BioRels directories: BACKEND, WEBSITE ...
 > * ``` biorels_sql ``` should connect to your postgres database
 
+> [!IMPORTANT]
+> Every time you will open a new console, you will need to source this file
+
 
 
 ### Preparing the container
@@ -271,6 +280,11 @@ Copyright (c) The PHP Group
 
 Zend Engine v4.3.9, Copyright (c) Zend Technologies
 ```
+
+> [!NOTE]
+> If you run into issues, we sincerely apologize for it. We want to give you the best experience possible, but we cannot test it on all platforms. Please, don't hesitate to raise a [ticket](https://github.com/EliLillyCo/BioRels/issues) and we will be happy to help you as soon as we can.
+
+
 ### Database Installation
 
 Now that all the environment variables have been set and sourced, we can
@@ -278,25 +292,33 @@ now install the database. Please execute the following commands:
 ```
 cd \$TG_DIR/BACKEND/INSTALL/
 
-biorels_php run_install.php
+biorels_php 1_runInstall.php
 ```
-First, it will ask you to confirm that TG_DIR and DB_SCHEMA that you
-have set in setenv.sh are the correct values. Once you confirm, it will
-read biorels_public.sql and modify the schema name to your \$DB_SCHEMA
-value, and then create a file called schema_ready.sql. This sql file
-will then be executed to create the schema \$DB_SCHEMA, the tables and
-sequences necessary for the infrastructure. If you have set
-SCHEMA_PRIVATE in setenv.sh file, it will do the same, this time reading
+* First, it will ask you to confirm that TG_DIR and DB_SCHEMA that you
+have set in setenv.sh are the correct values. 
+* Once you confirm those two values, the script will then generate the database schema.
+  * It will read biorels_public.sql which contains the generic schema
+  * It will modify it to adapt the schema template name to your \$DB_SCHEMA
+value, and then create a file called schema_ready.sql. 
+* This sql file will then be executed to create the schema \$DB_SCHEMA, the tables and
+sequences necessary for the infrastructure. 
+* If you have set SCHEMA_PRIVATE in setenv.sh file, it will do the same, this time reading
 biorels_red.sql to generate private_schema_ready.sql that will be
 executed to create the \$SCHEMA_PRIVATE schema and its tables and
 sequences.
 
-Following the table generation, the script will then proceed in
-generating shell files that takes into consideration your container
-configurations. All scripts in \$TG_DIR/BACKEND/SCRIPT/SHELL/ will be
-reviewed to ensure the called script exists and a new shell in
-\$TG_DIR/BACKEND/CONTAINER_SHELL will be generated so it can be executed
-within a container.
+
+### Generate the container wrapper scripts:
+
+Following the schema generation, you will need to create the wrapper scripts specific to the container type (here in this case Singularity). 
+
+```
+cd \$TG_DIR/BACKEND/INSTALL/
+
+biorels_php 2_genContainerFile.php
+```
+ All scripts in \$TG_DIR/BACKEND/SCRIPT/SHELL/ will be reviewed to ensure the called script exists and a new shell in
+\$TG_DIR/BACKEND/CONTAINER_SHELL will be generated so it can be executed within a container.
 
 ### Biorels configuration – Data sources, Genomes, Proteomes
 
@@ -306,7 +328,7 @@ it, please execute the following commands:
 ```
 cd \$TG_DIR/BACKEND/INSTALL/
 
-biorels_php prep_config_job.php
+biorels_php 3_prepConfigJob.php
 ```
 This script is in 5 distinct steps. You can stop the process at any step
 to come back to it later as long as you finish the process within the
