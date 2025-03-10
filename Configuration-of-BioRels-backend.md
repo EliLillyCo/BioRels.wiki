@@ -238,7 +238,7 @@ No output should be returned.
 > [!TIP]
 > You can check that all your configuration is successful by running a couple commands:
 > * ``` ls $TG_DIR ```  should list you the BioRels directories: BACKEND, WEBSITE ...
-> * ``` biorels_sql ``` should connect to your postgres database
+> * **biorels_sql** and other commands will not work until the container is built
 
 > [!IMPORTANT]
 > Every time you will open a new console, you will need to source this file
